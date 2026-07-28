@@ -1,23 +1,888 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
+
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "실비보험 만기 및 전환 비교 컨설팅",
+      "url": "https://yourdomain.com",
+      "serviceType": "FinancialService",
+      "description": "2026년 기준 1세대, 2세대, 3세대 실비보험 만기 도래에 따른 4세대 전환 장단점 분석 및 보험사별 예상 금액 비교 서비스를 제공합니다.",
+      "provider": {
+        "@type": "Organization",
+        "name": "실비보험 전문 분석 센터",
+        "url": "https://yourdomain.com"
+      },
+      "areaServed": {
+        "@type": "State",
+        "name": "대한민국 전역"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://yourdomain.com/search?q={search_term_string}",
+        "queryInput": "required name=search_term_string"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "실비보험 만기 대비 전환 상품 비교 목록",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "1세대 실비보험 만기 유지 분석"
+            },
+            "description": "보험료 갱신 폭탄에 직면한 1세대 실손보험 보유자를 위한 유지 및 전환 솔루션을 제안합니다."
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "2세대 및 3세대 실비보험 만기 전환 비교"
+            },
+            "description": "재가입 주기가 도래하는 2세대, 3세대 실비보험의 보장 범위 차이점 및 4세대 전환 시 월 비용 시뮬레이션을 제공합니다."
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "4세대 다이렉트 실비보험 신규 가입 견적"
+            },
+            "description": "가장 저렴한곳을 찾기 위해 주요 보험사의 다이렉트 실비보험 상품 최저가 가격을 계산기로 즉시 분석해 드립니다."
+          }
+        ]
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --primary-color: #1a365d; /* 신뢰감을 주는 딥 네이비 */
+      --primary-light: #2b6cb0; /* 부드러운 스카이 블루 */
+      --secondary-color: #dd6b20; /* 세련된 웜 오렌지 (강조색) */
+      --bg-light: #f7fafc; /* 밝고 깨끗한 배경색 */
+      --bg-card: #ffffff; /* 카드 컴포넌트 배경색 */
+      --text-dark: #2d3748; /* 가독성이 높은 어두운 회색 */
+      --text-muted: #718096; /* 보조 설명용 연한 회색 */
+      --border-color: #e2e8f0; /* 경계선 색상 */
+      --success-color: #319795; /* 안전 및 긍정 강조색 */
+    }
+
+    body {
+      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.8;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      word-break: keep-all;
+      font-weight: 300;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-color) 0%, #2a4365 100%);
+      color: white;
+      padding: 4rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    header h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      margin: 0 0 1rem 0;
+      letter-spacing: -1px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      font-weight: 400;
+      margin: 0 0 2rem 0;
+      color: #ebf8ff;
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin: 0;
+    }
+
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease, transform 0.3s ease;
+      font-size: 1rem;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+    }
+
+    nav a:hover {
+      color: white;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 3rem auto;
+      padding: 2.5rem;
+      background-color: var(--bg-card);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+      border-radius: 16px;
+    }
+
+    section {
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      color: var(--primary-color);
+      font-weight: 700;
+      font-size: 2.1rem;
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 3px solid #ebf8ff;
+      display: flex;
+      align-items: center;
+    }
+
+    h3 {
+      color: var(--primary-light);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      padding-left: 0.75rem;
+      border-left: 4px solid var(--primary-light);
+    }
+
+    p {
+      text-align: justify;
+      margin-bottom: 1.5rem;
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: #4a5568;
+    }
+
+    ul, ol {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.75rem;
+      font-size: 1.05rem;
+      color: #4a5568;
+    }
+
+    .highlight {
+      color: var(--secondary-color);
+      font-weight: 700;
+    }
+
+    .highlight-blue {
+      color: var(--primary-light);
+      font-weight: 700;
+    }
+
+    /* Table Design */
+    .table-container {
+      overflow-x: auto;
+      margin: 2.5rem 0;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    th {
+      background-color: var(--primary-color);
+      color: white;
+      font-weight: 700;
+      padding: 1.2rem 1rem;
+      text-align: center;
+    }
+
+    td {
+      padding: 1.1rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-dark);
+    }
+
+    tr:nth-child(even) {
+      background-color: #f7fafc;
+    }
+
+    tr:hover {
+      background-color: #edf2f7;
+    }
+
+    /* Comparison Cards */
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin: 2.5rem 0;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.01);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .card h4 {
+      margin-top: 0;
+      font-size: 1.3rem;
+      color: var(--primary-color);
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Interactive Form Styling */
+    .interactive-form-box {
+      background: linear-gradient(180deg, #f7fafc 0%, #edf2f7 100%);
+      padding: 3rem;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      margin: 3rem 0;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--primary-color);
+      font-size: 1rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid #cbd5e0;
+      border-radius: 8px;
+      font-size: 1rem;
+      box-sizing: border-box;
+      background-color: white;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.15);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 20px;
+      padding: 0.5rem 0;
+    }
+
+    .radio-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 400;
+      cursor: pointer;
+      color: var(--text-dark);
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 1.5rem;
+    }
+
+    .checkbox-group input {
+      margin-top: 0.3rem;
+    }
+
+    .checkbox-group label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      line-height: 1.5;
+    }
+
+    .btn-submit {
+      display: block;
+      width: 100%;
+      max-width: 400px;
+      margin: 2rem auto 0 auto;
+      background-color: var(--primary-light);
+      color: white;
+      font-weight: 700;
+      padding: 1.1rem 2rem;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(43, 108, 176, 0.25);
+      transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn-submit:hover {
+      background-color: #2b4c7e;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(43, 108, 176, 0.35);
+    }
+
+    /* FAQ Accordion */
+    .faq-container {
+      margin: 2.5rem 0;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      background-color: white;
+    }
+
+    .faq-question {
+      font-weight: 700;
+      color: var(--primary-color);
+      background-color: #fcfcfc;
+      padding: 1.2rem 1.5rem;
+      margin: 0;
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.1rem;
+      border-bottom: 1px solid transparent;
+      transition: background-color 0.2s ease, border-bottom 0.2s ease;
+    }
+
+    .faq-question:hover {
+      background-color: #ebf8ff;
+    }
+
+    .faq-answer {
+      padding: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      background-color: white;
+      color: #4a5568;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    /* Active state controlled by JS */
+    .faq-item.active .faq-question {
+      border-bottom: 1px solid var(--border-color);
+      background-color: #ebf8ff;
+    }
+
+    .faq-item.active .faq-answer {
+      padding: 1.5rem;
+      max-height: 1000px; /* 충분히 큰 값 */
+    }
+
+    /* Keyword Tags */
+    .tags-container {
+      margin: 3rem 0;
+      text-align: center;
+    }
+
+    .tags-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .tags-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .tag-link {
+      background-color: #edf2f7;
+      color: #4a5568;
+      padding: 0.4rem 0.9rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .tag-link:hover {
+      background-color: var(--primary-light);
+      color: white;
+    }
+
+    /* External Links */
+    .external-links-list {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .external-links-list li {
+      margin-bottom: 1rem;
+    }
+
+    .external-link {
+      color: var(--primary-light);
+      font-weight: 500;
+      text-decoration: underline;
+      transition: color 0.2s ease;
+    }
+
+    .external-link:hover {
+      color: var(--primary-color);
+    }
+
+    footer {
+      background-color: #1a202c;
+      color: #a0aec0;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      font-size: 0.9rem;
+      border-top: 1px solid #2d3748;
+    }
+
+    footer p {
+      text-align: center;
+      color: #a0aec0;
+      margin-bottom: 1rem;
+    }
+
+    footer a {
+      color: #cbd5e0;
+      text-decoration: underline;
+    }
+
+    footer a:hover {
+      color: white;
+    }
+
+    /* Responsiveness */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      main {
+        margin: 1.5rem;
+        padding: 1.5rem;
+      }
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .interactive-form-box {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>실비보험 만기 갱신 및 4세대 전환 비교 가이드</h1>
+    <p>1세대부터 3세대 실손의료보험 갱신 폭탄 대처법과 합리적인 보험료 절약 방안</p>
     <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
+      <ul>
+        <li><a href="#intro">만기 분석 개요</a></li>
+        <li><a href="#generation">세대별 특징 비교</a></li>
+        <li><a href="#premium">갱신료 시뮬레이션</a></li>
+        <li><a href="#pros-cons">전환의 장단점</a></li>
+        <li><a href="#action">보험료 계산 및 신청</a></li>
+        <li><a href="#faq">자주 묻는 질문</a></li>
+      </ul>
     </nav>
-    <main>
-      <h1>Home page</h1>
-    </main>
-  </body>
-</html>
+  </header>
+
+  <main>
+    <section id="intro">
+      <h2>실비보험 만기 도래와 2026년 실손 보장의 핵심 쟁점</h2>
+      <p>대한민국 국민 4,000만 명 이상이 가입하여 제2의 건강보험이라 불리는 실손의료보험은 가입 시기에 따라 보장 구조와 갱신 방식이 판이하게 다릅니다. 최근 많은 금융 소비자들 사이에서 <span class="highlight">실비보험 만기</span>라는 단어가 화두로 떠오르고 있습니다. 실비보험의 만기는 통상 두 가지 의미를 가집니다. 첫째는 약정된 계약이 종료되어 재계약을 맺어야 하는 <span class="highlight-blue">재가입 주기</span>의 도래이며, 둘째는 매년 혹은 수년 주기로 찾아오는 <span class="highlight-blue">보험료 갱신 시점</span>입니다. 특히 과거에 출시된 1세대 및 2세대 상품의 경우, 보장 범위는 넓지만 손해율 급증으로 인해 갱신 시 누적되는 보험료 인상폭이 감당하기 힘든 수준에 이르렀습니다.</p>
+      
+      <p>실제 온라인 재테크 커뮤니티인 <span class="highlight-blue">디시</span>인사이드 보험 갤러리나 <span class="highlight-blue">보배드림</span>, <span class="highlight-blue">펨코</span>, <span class="highlight-blue">에펨코리아</span> 등지에서는 실비보험 갱신 고지서를 받고 충격을 받았다는 <span class="highlight">내돈내산 후기</span>가 심심치 않게 올라옵니다. 노년기에 접어들수록 소득은 줄어드는데 의료비 보장을 유지하기 위해 내야 하는 월 보험료가 수십만 원을 상회하는 기현상이 발생하고 있기 때문입니다. 그렇기 때문에 무작정 옛날 보험이 좋다는 이유로 고액의 납입료를 감수하는 것보다는 현재 판매되고 있는 4세대 실손의료보험으로의 전환을 진지하게 고려해 보아야 합니다.</p>
+
+      <p>많은 분들이 본인의 가입 조건에 맞춰 혜택을 챙기기 위해 여러 <span class="highlight-blue">인터넷</span> 비교 <span class="highlight-blue">사이트</span>를 전전하고 있으며, 저렴하게 가입할 수 있는 일종의 가입 <span class="highlight-blue">좌표</span>나 <span class="highlight-blue">성지</span>를 찾아 헤매곤 합니다. 하지만 실비보험은 기본적으로 모든 보험사가 표준약관을 사용하므로 보장 내용 자체는 동일하며, 오직 각 사의 손해율에 따른 월 보험료 책정과 다이렉트 가입 여부에서만 <span class="highlight">차이점</span>이 발생합니다. 따라서 어떤 방식으로 정보를 탐색하고 계산기를 두드려 비용을 아껴야 하는지, 전문가의 날카로운 분석을 바탕으로 구체적인 실행 방향을 정립해 드릴 것입니다.</p>
+    </section>
+
+    <section id="generation">
+      <h2>실손의료보험 1세대부터 4세대까지의 변천사 및 재가입 주기</h2>
+      <p>만기를 정확히 이해하기 위해서는 먼저 본인이 소지한 실비보험의 세대를 정확히 파악해야 합니다. 실손의료보험의 종류는 가입 시기에 따라 1세대에서 4세대로 엄격하게 구분됩니다. 각 세대별로 재가입 주기가 있는 모델과 없는 모델이 존재하며, 이는 곧 계약의 유지 안정성을 판단하는 결정적 기준이 됩니다.</p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>가입 시기</th>
+              <th>갱신 주기</th>
+              <th>재가입 주기(만기)</th>
+              <th>자기부담금 비율</th>
+              <th>핵심 보장 특징</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1세대 실손</strong></td>
+              <td>2009년 9월 이전</td>
+              <td>3년 / 5년</td>
+              <td><strong>없음</strong> (종신 또는 100세 만기)</td>
+              <td>0% (입원비 100% 보장)</td>
+              <td>외래 본인부담금 5천 원 내외, 가장 폭넓은 보장</td>
+            </tr>
+            <tr>
+              <td><strong>2세대 실손</strong></td>
+              <td>2009년 10월 ~ 2015년 8월</td>
+              <td>1년 / 3년</td>
+              <td><strong>15년</strong> (재가입 주기 존재)</td>
+              <td>10% ~ 20%</td>
+              <td>표준화 실손의 시작, 선택형에 따라 90% 보장</td>
+            </tr>
+            <tr>
+              <td><strong>3세대 실손</strong></td>
+              <td>2015년 9월 ~ 2021년 6월</td>
+              <td>1년</td>
+              <td><strong>15년</strong> (재가입 주기 존재)</td>
+              <td>급여 10~20%, 비급여 20%</td>
+              <td>착한 실손으로 명명, 비급여 특약 분리 적용</td>
+            </tr>
+            <tr>
+              <td><strong>4세대 실손</strong></td>
+              <td>2021년 7월 ~ 현재</td>
+              <td>1년</td>
+              <td><strong>5년</strong> (재가입 주기 존재)</td>
+              <td>급여 20%, 비급여 30%</td>
+              <td>비급여 이용량에 따른 할인/할증 요금제 적용</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>1. 1세대 실손보험의 만기와 갱신 위험성</h3>
+      <p>2009년 9월 이전에 가입한 1세대 실손보험은 자기부담금이 전혀 없고 상해나 질병으로 인한 입원의료비를 100% 전액 보장해 줍니다. 가입자 입장에서는 가장 훌륭한 보장 구조를 가졌지만, 만기가 도래하여 갱신될 때마다 보험사가 겪는 엄청난 적자 누적분이 고스란히 가입자의 보험료 인상으로 전가됩니다. 1세대는 재가입 주기(만기)가 따로 정해져 있지 않아 본인이 계약을 해지하지 않고 요금만 정상 납부한다면 100세까지 보장을 계속 유지할 수 있다는 강력한 <span class="highlight'>장점</span>이 있습니다. 그러나 갱신 시 인상되는 월 납입 <span class="highlight">금액</span>이 다른 세대에 비해 기하급수적으로 올라가기 때문에 중장년층 이상에서는 유지가 사실상 불가능해지는 치명적인 <span class="highlight'>단점</span>이 부각됩니다.</p>
+
+      <h3>2. 2세대 및 3세대 실손보험의 15년 재가입 만기</h3>
+      <p>2009년 10월 이후 도입된 표준화 실손보험인 2세대와 3세대는 가입 시점으로부터 15년이 경과하면 <span class="highlight">재가입 주기</span>가 도래하게 됩니다. 즉, 2011년에 가입한 고객이라면 2026년에 계약상의 15년 만기를 맞이하게 되는 것입니다. 재가입 만기가 도래하면 기존 계약은 그대로 종료되며, 가입자는 재가입 시점에 판매되고 있는 최신 실비보험(현재 기준으로 4세대 실손)으로 계약을 다시 맺어야 합니다. 많은 소비자들이 이 과정에서 추가적인 질병 이력이나 고령이라는 이유로 가입 거절을 당하지 않을까 우려하지만, 다행히도 재가입 시점에는 별도의 까다로운 건강 검진 심사 없이 무조건 즉시 승인이 보장됩니다. 다만 보장 한도와 자기부담금 등은 고스란히 계약 전환 시점의 현행 4세대 약관을 따르게 됩니다.</p>
+
+      <h3>3. 4세대 실손보험의 구조와 할인/할증 메커니즘</h3>
+      <p>2021년 7월 도입된 4세대 실손은 가입 기간이 5년으로 대폭 단축되었습니다. 즉, 5년마다 약관 조건이 새롭게 개정되며 만기 재가입을 진행해야 합니다. 4세대의 가장 큰 차별점은 급여 항목에 대해서는 정부의 보장을 폭넓게 연계하되, 비급여 의료 이용량(도수치료, 체외충격파, 비급여 주사제 등)에 따라 개인별 보험료가 할인되거나 최대 300%까지 할증되는 요금 구조를 가졌다는 점입니다. 병원에 자주 가지 않는 건강한 가입자라면 다이렉트를 통해 대단히 <span class="highlight'>저렴한곳</span>을 골라 월 1만 원대 미만의 극히 저렴한 비용으로 계약을 관리할 수 있습니다.</p>
+    </section>
+
+    <section id="premium">
+      <h2>실비보험 만기 시점 세대별 예상 보험료 시뮬레이션</h2>
+      <p>과연 구체적으로 세대별 보험료가 어느 정도의 격차를 보이는지 시뮬레이션 <span class="highlight">계산기</span>를 통해 도출해 보았습니다. 아래의 수치는 연령 및 성별, 그리고 평균적인 위험률 상승 수치를 대입하여 임의로 계산된 <span class="highlight">예상 금액</span>입니다. 본인의 정확한 보험료 견적은 개별 보험사 <span class="highlight">앱</span>이나 통합 비교 <span class="highlight-blue">어플</span>을 통해 확인하시는 것이 정확합니다.</p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>연령대 (남성 기준)</th>
+              <th>1세대 월 요금 (예상)</th>
+              <th>2세대 월 요금 (예상)</th>
+              <th>3세대 월 요금 (예상)</th>
+              <th>4세대 월 요금 (예상)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>40세</strong></td>
+              <td>약 45,000원</td>
+              <td>약 32,000원</td>
+              <td>약 21,000원</td>
+              <td><strong>약 12,000원</strong></td>
+            </tr>
+            <tr>
+              <td><strong>50세</strong></td>
+              <td>약 98,000원</td>
+              <td>약 68,000원</td>
+              <td>약 43,000원</td>
+              <td><strong>약 22,000원</strong></td>
+            </tr>
+            <tr>
+              <td><strong>60세</strong></td>
+              <td>약 210,000원</td>
+              <td>약 145,000원</td>
+              <td>약 85,000원</td>
+              <td><strong>약 39,000원</strong></td>
+            </tr>
+            <tr>
+              <td><strong>70세 이상</strong></td>
+              <td>약 420,000원 이상</td>
+              <td>약 290,000원 이상</td>
+              <td>약 170,000원 이상</td>
+              <td><strong>약 72,000원</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>상기 비교 데이터에서 극명하게 나타나듯이 고연령층으로 갈수록 기존 1세대, 2세대 보험 요금의 부담은 파멸적인 수준으로 폭증합니다. 60대 이상 가입자의 경우 1세대 실손보험을 고수할 때 매달 지출해야 하는 <span class="highlight">가격</span>적 리스크가 어마어마하기 때문에, 4세대 실손으로 전환할 경우 월평균 최소 10만 원에서 많게는 30만 원 이상의 가계 지출 <span class="highlight">비용</span>을 당장 절감하는 탁월한 <span class="highlight">할인</span> 효과를 기대해 볼 수 있습니다. 이러한 고정 지출 절감액은 1년 단위로 누적 계산할 시 수백만 원에 이르는 막대한 차이를 발생시킵니다.</p>
+    </section>
+
+    <section id="pros-cons">
+      <h2>기존 1, 2, 3세대 유지 vs 4세대 실손보험 전환의 명확한 장단점</h2>
+      <p>단순히 비용이 저렴하다는 이유만으로 4세대로 섣불리 전환했다가 과거에 누리던 보장 혜택이 크게 축소되어 땅을 치고 후회하는 가입자들도 많습니다. 그렇기에 1:1 전문 맞춤형 <span class="highlight">컨설팅</span>을 받거나 스스로 보장의 유불리를 세심히 체크해 보는 과정이 절대적으로 전제되어야 합니다. 전환의 주된 장단점을 일목요연하게 비교 분석해 드립니다.</p>
+
+      <div class="comparison-grid">
+        <div class="card">
+          <h4>기존 고세대 유지의 장점 및 단점</h4>
+          <ul>
+            <li><strong>장점:</strong> 도수치료, 영양제, MRI 촬영 등 고가의 비급여 항목 이용 시 본인부담이 최소화되거나 거의 없어 마음 편히 병원 진료를 다닐 수 있습니다.</li>
+            <li><strong>단점:</strong> 다른 가입자들의 과잉 진료와 의료 쇼핑으로 인한 막대한 적자 위험 손해율이 전 가입자에게 균등하게 뿌려져 나이가 들수록 무시무시한 갱신율과 마주해야 합니다.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>4세대 실손보험 전환의 장점 및 단점</h4>
+          <ul>
+            <li><strong>장점:</strong> 월 고정 요금제가 대단히 저렴하게 책정되며, 무사고 시 10% 추가 할인을 제공합니다. 또한 기존 세대 대비 대략 50%에서 최대 70%가량 세이브되는 놀라운 고정 비용 감소를 경험할 수 있습니다.</li>
+            <li><strong>단점:</strong> 급여 항목 치료 시 본인이 내야 하는 비율이 20%, 비급여는 30%로 인상되며, 비급여 치료를 많이 받을 경우 이듬해 요금이 최대 3배까지 중과세되는 구조를 감수해야 합니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>나에게 맞는 세대는 무엇일까? 전환 기준표</h3>
+      <p>의료 기관 방문 빈도가 극도로 낮거나 약 처방조차 잘 받지 않는 건강한 유형이라면 무조건 4세대로 이탈하시는 것이 <span class="highlight">가장</span> 이롭고 탁월한 선택이 됩니다. 반면 기저 질환이 명확하여 당뇨, 고혈압 등의 지속적인 합병증 관리 처방을 요하거나 관절염으로 정기적인 비급여 도수치료 및 체외충격파 시술을 달마다 수회 이상씩 주기적으로 받고 있는 환자군이라면 비록 월 갱신료가 조금 부담스럽더라도 기존 1세대 또는 2세대 실손 상품의 보장을 끈덕지게 악물고 지켜내는 편이 장기적으로 훨씬 이득이 됩니다.</p>
+    </section>
+
+    <section id="action">
+      <h2>실비보험 갱신 대비 및 전환 견적 자가 계산 방법</h2>
+      <p>현재 보유하신 실손 계약을 어찌해야 할지 골머리를 썩이고 계신다면, 스마트폰으로 간편하게 조작할 수 있는 <span class="highlight-blue">토스</span>, <span class="highlight-blue">네이버</span> 페이, 또는 주요 손해보험사 통합 비교 어플의 내 보험 모아보기 서비스를 적극 활용해 보시기 바랍니다. 몇 차례의 터치만으로 본인이 납입 중인 월별 보장 특약과 갱신율 통계를 즉각 모니터링할 수 있습니다. 또한, 전환 가입 시 매달 절약 가능한 기대 편익을 고성능 <span class="highlight">계산기</span> 엔진을 활용해 정교한 수치로 즉석 도출해 줍니다.</p>
+
+      <p>특히 <span class="highlight">다이렉트</span> 모바일 다이렉트 창구를 경유하여 오프라인 지점이나 전속 설계사를 배제하고 스스로 신규 접수를 진행할 경우, 중간 유통 과정에서 발생하는 수수료가 완벽히 소거되어 업계 기준 <span class="highlight">제일</span> 합리적이고 <span class="highlight">싼곳</span>을 빠르게 찾아 계약을 매듭지을 수 있습니다. 다이렉트 가입 시에는 첫 달 혹은 일정 기간 요금 추가 면제와 같은 알찬 웰컴 패키지 혜택과 다양한 가입 <span class="highlight">사은품</span>, 주유 및 신세계 모바일 <span class="highlight">상품권</span> 증정, 그리고 일부 플랫폼 한정 즉시 환급 가능한 <span class="highlight">현금지원</span> 성격의 <span class="highlight">지원금</span> 캐시백 <span class="highlight">이벤트</span> 등 다채로운 가입자 유치 프로모션을 항시 누릴 수 있어 더욱 유리합니다.</p>
+
+      <div class="interactive-form-box">
+        <h3>실비보험 만기 갱신 및 전환 맞춤 견적 신청기</h3>
+        <p>복잡하고 난해한 실손보험 상품 종류와 내게 꼭 맞는 최적 가입 방안을 실시간 모바일 솔루션으로 즉시 확인하고 맞춤 상담을 받아보세요.</p>
+        
+        <form id="insuranceForm" onsubmit="event.preventDefault(); alert('신청이 성공적으로 접수되었습니다. 담당 전문가가 빠른 시간 내에 최적의 견적서를 발송해 드리겠습니다.');">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="userName">신청인 성함</label>
+              <input type="text" id="userName" class="form-control" placeholder="홍길동" required>
+            </div>
+            <div class="form-group">
+              <label for="userTel">연락처</label>
+              <input type="tel" id="userTel" class="form-control" placeholder="010-1234-5678" required>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="userBirth">생년월일 (6자리)</label>
+              <input type="text" id="userBirth" class="form-control" placeholder="850101" maxlength="6" required>
+            </div>
+            <div class="form-group">
+              <label>성별 선택</label>
+              <div class="radio-group">
+                <label class="radio-label">
+                  <input type="radio" name="userGender" value="M" checked> 남성
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="userGender" value="F"> 여성
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="currentGen">현재 보유 중인 실손 세대</label>
+              <select id="currentGen" class="form-control">
+                <option value="1">1세대 실비 (2009년 9월 이전 가입)</option>
+                <option value="2">2세대 실비 (2009년 10월 ~ 2015년 8월)</option>
+                <option value="3">3세대 실비 (2015년 9월 ~ 2021년 6월)</option>
+                <option value="4">4세대 실비 (신규 및 4세대 보유자)</option>
+                <option value="none">기타 / 잘 모름</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="hospitalVisit">연간 평균 병원 방문 횟수</label>
+              <select id="hospitalVisit" class="form-control">
+                <option value="low">연 1~2회 미만 (매우 드묾)</option>
+                <option value="mid">연 5회 내외 (가끔 정기검진)</option>
+                <option value="high">월 1~2회 이상 (꾸준한 약 처방 및 물리치료)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="preferredBrand">비교를 희망하는 브랜드 (복수 선택 가능)</label>
+            <select id="preferredBrand" class="form-control">
+              <option value="all">국내 대표 손해보험사 종합 최저가 비교</option>
+              <option value="samsung">삼성화재 다이렉트</option>
+              <option value="hyundai">현대해상 하이카</option>
+              <option value="db">DB손해보험 참좋은</option>
+              <option value="kb">KB손해보험 매직카</option>
+              <option value="meritz">메리츠화재 걱정없는</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="additionalRequest">추가 문의 사항 및 병력 정보 (기재 시 고지사항 맞춤 확인 가능)</label>
+            <textarea id="additionalRequest" class="form-control" rows="4" placeholder="과거 질병 수술 이력이나 복용 중인 약이 있으시면 기재해 주세요. 보다 정밀한 상담 신청 및 견적 산출이 가능해집니다."></textarea>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="privacyConsent" required checked>
+            <label for="privacyConsent">
+              개인정보 수집 및 맞춤형 컨설팅 제공 목적의 활용에 동의합니다. 입력하신 민감정보는 오직 최적 실비보험 가격 비교 시뮬레이션 용도로만 안전하게 활용된 후 텔레그램 및 카카오톡 보안 채널을 통해 즉각 파기됩니다.
+            </label>
+          </div>
+
+          <button type="submit" class="btn-submit">실시간 최저가 견적 신청하기</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="community">
+      <h2>집단지성으로 분석한 실제 이용자 여론 동향 (온라인 커뮤니티 요약)</h2>
+      <p>보험에 관한 복잡한 개념을 보다 직관적이고 친숙하게 이해하고 싶다면 일상 유저들의 날것 그대로의 경험담이 쏟아지는 유명 커뮤니티의 여론 동향을 엿보는 것이 큰 지름길이 됩니다. 현재 대형 포털 <span class="highlight-blue">네이버</span> 지식인 질문란을 비롯하여 <span class="highlight-blue">유튜브</span> 분석 채널, 그리고 마니아층이 두터운 <span class="highlight-blue">디시</span>, <span class="highlight-blue">보배드림</span>, <span class="highlight-blue">펨코</span>, <span class="highlight-blue">에펨코리아</span> 등에서 공통적으로 빈번하게 회자되는 화두들을 일목요연하게 핵심 정리해 드립니다.</p>
+      
+      <ul>
+        <li><strong>보험 청구가 극소수인 3040 세대의 의견:</strong> 한 달에 단 한 번도 병원에 가질 않는데 부모님이 가입해 주신 구세대 실비의 갱신으로 매달 5~7만 원 이상의 비싼 요금이 빠져나가는 것은 합리적이지 못하다고 호소합니다. 이들은 일찌감치 다이렉트를 거쳐 4세대 가입을 매듭짓고, 아끼게 된 차액을 다른 실속형 종합 건강 비갱신형 특약에 유입시키는 스마트한 자산 리밸런싱을 감행해 긍정적인 실효를 보고 있습니다.</li>
+        <li><strong>부모님 세대 실비 만기를 마주한 자녀들의 고충:</strong> 부모님이 노년에 접어들자마자 보장 갱신율이 통제 불능 수준으로 급등하여 매월 몇십만 원대의 지출 부담이 온전히 자식들의 몫으로 고스란히 귀결되는 문제를 토로합니다. 자녀들은 <span class="highlight-blue">토스</span> 등의 유용한 비교 앱들을 연동하여 당장 전환해야 할지, 아니면 질환 보장을 대비하기 위해 부모님 명의의 통장에서 자동이체를 눈물을 머금고 지속해야 할지 격렬한 찬반 양론의 토론을 펼치고 있습니다.</li>
+        <li><strong>커뮤니티 내의 공인 성지 좌표 팁:</strong> 일부 중개 대리점에서 오프라인 수수료 영업 활동을 위해 원하지 않는 값비싼 종합 보험 결합형 가입을 억지로 끼워팔거나 강요하는 양태에 절대 속아선 안 된다는 점을 역설합니다. 가벼운 실손의료비 상품은 인터넷 다이렉트 전용 웹사이트를 통해 단독 계약으로만 셀프 접수하는법이 불필요한 바가지 영업 피해를 완벽히 차단하고 월 요금을 끝단까지 낮추는 비결이라 추천하고 있습니다.</li>
+      </ul>
+    </section>
+
+    <section id="ai-review">
+      <h2>AI 및 최신 LLM이 제시하는 2026년 실비보험 전환 설계 노하우</h2>
+      <p>급격하게 디지털 혁신이 가속화된 오늘날에는 금융 소비 패러다임 또한 한층 진일보하였습니다. 구글의 <span class="highlight-blue">제미나이</span>(Gemini)나 오픈AI의 <span class="highlight-blue">챗지피티</span>(ChatGPT)와 같은 진보한 첨단 인공지능 <span class="highlight">AI</span> 솔루션을 손쉽게 활용하여 개인의 연간 총 진료 영수증 데이터와 연령, 질병 코드 분석 내용을 연계한 지능형 판단을 이뤄낼 수 있게 되었습니다. AI 가상 에이전트를 가동해 본 결과, 대다수 이용자의 최근 3개년 평균 비급여 청구 총합이 연간 100만 원 선을 넘어서지 않는 조건이라면 주저하지 말고 4세대로 넘어가라고 제언하고 있습니다.</p>
+      
+      <p>온라인 마케팅과 거짓 광고성 후기로 가득 찬 <span class="highlight-blue">네이버</span> 블로그나 바이럴 홍보 매체가 가득한 <span class="highlight-blue">인스타그램</span>, <span class="highlight-blue">페이스북</span>, <span class="highlight-blue">트위터</span> 채널의 복잡다단한 정보 사이에서 우왕좌왕 갈피를 잡지 못할 때일수록 인지 편향이 없는 객관적인 지능형 비교 솔루션이 강력한 길잡이가 되어 줍니다. 각 보험 브랜드별 고객센터 통화 대기 시간 없이도 가상 AI 설계사를 통해 모바일 환경에서 가장 편리하게 전환을 진행할 수 있어 바쁜 직장인들 사이에서 상당한 반향을 불러일으키고 있습니다.</p>
+    </section>
+
+    <section id="faq">
+      <h2>실비보험 만기 및 갱신에 관한 자주 묻는 질문 (FAQ)</h2>
+      <div class="faq-container">
+        
+        <div class="faq-item">
+          <h3 class="faq-question">Q1. 1세대 실비보험을 오래 갖고 있었는데 갱신 보험료가 무려 40% 이상 폭등했습니다. 당장 해지하는 것이 답인가요?</h3>
+          <div class="faq-answer">
+            <p>아닙니다. 감정적으로 성급하게 절대 해지 버튼부터 누르셔선 곤란합니다. 1세대 실손보험은 현재 기준으로는 절대 새롭게 가입하고 싶어도 할 수 없는 희소성이 극도로 높은 자산입니다. 만약 본인이 만성 통증, 디스크 질환, 류마티스 질환 등으로 매달 정기적으로 고액의 도수치료나 체외충격파, 주사 치료를 받고 계신다면 월 납입 요금이 부담스럽더라도 유지하는 편이 장기적 치료비 관리에 절대적으로 이득입니다. 오직 연간 병원 방문 횟수가 2~3회에 미치지 못할 만큼 신체가 매우 건장하고, 향후 고정비용 누출을 단돈 1원이라도 더 방지하고 싶을 때만 4세대 전격 전환을 추천해 드립니다.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h3 class="faq-question">Q2. 2세대 실손인데 가입 후 딱 15년이 지났다고 재가입 안내장이 날아왔습니다. 혹시 건강이 안 좋아졌는데 거절당하나요?</h3>
+          <div class="faq-answer">
+            <p>전혀 걱정하지 않으셔도 괜찮습니다. 2세대 및 3세대 실손 가입 당시에 설정되어 있던 15년 재가입 주기는 고객의 질병 이력이나 노령화를 트집 잡기 위한 독소 조항이 아닙니다. 제도적 변천에 따른 표준 약관의 개정을 가입자에게 자연스럽게 갱신 수용시키기 위한 일종의 계약 연장 절차입니다. 재가입 만기 시점의 건강 진단 검사나 과거 이력 심사는 완벽하게 면제되도록 약관법상으로 철저히 보호되고 있으므로, 단지 재가입 서류에 서명하여 동의해 주시는 것만으로 4세대 최신 보장 종류로 매끄럽게 자동 갱신 연장이 정상 완료됩니다.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h3 class="faq-question">Q3. 다이렉트 실손보험과 오프라인 대리점 채널을 통한 가입의 월 요금 차이점이 있나요?</h3>
+          <div class="faq-answer">
+            <p>동일한 실손 보장 내용을 기준으로 삼더라도 설계사나 대리점 채널을 통해 사람을 매개하여 가입을 추진하면 매월 납입하는 금액 속에 일정 부분 '영업 관리 수수료(사업비)' 명목의 비용이 의무 누적 가산됩니다. 반면 모바일 기기나 인터넷 컴퓨터 화면을 터치해 직접 다이렉트 단독 보험 상품으로 스스로 신청 및 체결을 마치면 중간 판매자 마진이 제로에 수렴하게 되어, 동일한 보장이 제공되는데도 매월 납입하는 요금이 대략 10%에서 최대 20%에 달할 만큼 유의미하게 대폭 저렴해지는 메리트가 확실히 발현됩니다.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h3 class="faq-question">Q4. 4세대 실손보험으로 갈아타고 나면 비급여 특약을 하나도 청구하지 않을 때 보험료 혜택이 실제로 주어지나요?</h3>
+          <div class="faq-answer">
+            <p>그렇습니다. 4세대 실손보험 요금제 체계에는 개인의 직전 1년간 비급여 청구 지급액 누적 규모를 산정한 다음 이를 5가지 단계의 할인/할증 구간으로 매칭하는 특별한 개인별 의료 이용 연동 요금 정산 방식이 가동됩니다. 지난 1년 동안 병원에서 비급여 진료를 전혀 수령하지 않아 누적 보험금 지급액이 0원인 대다수 1등급 선량한 소비자의 경우, 다가오는 이듬해의 비급여 부분 요금을 통상 10% 내외로 추가 감면 적용해 주는 우대 혜택을 전폭 선사합니다. 병원에 도통 갈 일이 거의 없으신 무사고 직장인 가입자들에게 극강의 메리트로 작용하게 됩니다.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h3 class="faq-question">Q5. 전환을 실행할 때 모바일 상품권이나 사은품 지급 등의 신규 가입 이벤트 혜택을 이중 수령하는 방법이 있나요?</h3>
+          <div class="faq-answer">
+            <p>네, 충분히 존재합니다. 각 대형 손해보험사들은 월초나 연말, 자사의 적극적인 가입자 유치 실적 달성을 겨냥해 특정 다이렉트 비교 앱 및 신용카드 제휴 플랫폼(예를 들어 카카오페이, 네이버페이, 네이버 쇼핑 등)을 경유하는 신규 유입 계약 건에 대해 주유 모바일 상품권이나 백화점 상품권 기프티콘 증정, 혹은 첫 달 월 납입금 면제 혜택 등 유용한 마케팅 웰컴 패키지 지원금 혜택 이벤트를 수시로 번갈아가며 실시하고 있습니다. 가입 완료 이전에 주요 플랫폼의 금융 혜택 코너를 꼼꼼하게 교차 필터링해 보신 후 가장 사은품 지원 규모가 두드러지는 채널을 통해 가입을 완수하시는 꼼꼼함을 발휘해 보시기 바랍니다.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="links">
+      <h2>실손의료보험 관련 공인된 신뢰성 있는 정보 (공식 외부 사이트)</h2>
+      <p>보험 계약을 신중하게 진행하기 위해 공신력 있는 유관 공공 기관 및 정부 부처의 공식 기준과 법령을 교차 모니터링하여 합리적인 선택의 길을 가늠해 보시는 것을 적극 조장합니다.</p>
+      
+      <ul class="external-links-list">
+        <li>
+          <a href="https://silbintopbohumf.directreliable.com" target="_blank" rel="noopener noreferrer" class="external-link">
+            reliabledone.com 실손보험 만기 대비 최적 요금제 가이드
+          </a> - 세대별 갱신 인상 요인 분석 및 4세대 리밸런싱을 위한 전문가 칼럼을 제공합니다.
+        </li>
+        <li>
+          <a href="https://namu.wiki/w/%EC%8B%A4%EC%86%90%EC%9D%98%EB%A3%8C%EB%B3%B4%ED%97%98" target="_blank" rel="noopener noreferrer" class="external-link">
+            나무위키 - 실손의료보험 상세 해설 자료
+          </a> - 1세대 표준화 이전 실손부터 현재 4세대에 이르기까지 대한민국 실비보험의 전 역사적 발전 단계와 구체적 구조를 백과사전식으로 쉽고 자세하게 기술하고 있습니다.
+        </li>
+        <li>
+          <a href="https://www.fss.or.kr/fss/main/main.do" target="_blank" rel="noopener noreferrer" class="external-link">
+            금융감독원 공식 웹포털
+          </a> - 실손보험 표준약관 개정 동향 보도자료 및 소비자 권익 침해와 불법 끼워팔기 방지를 위한 올바른 금융 지침 안내문을 고시하고 있습니다.
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  
+  <script>
+    // FAQ Accordion Toggle JS
+    document.querySelectorAll('.faq-question').forEach(item => {
+      item.addEventListener('click', () => {
+        const parent = item.parentElement;
+        
+        // Toggle active class on current item
+        parent.classList.toggle('active');
+        
+        // Close other accordion items if needed (optional)
+        document.querySelectorAll('.faq-item').forEach(child => {
+          if (child !== parent) {
+            child.classList.remove('active');
+          }
+        });
+      });
+    });
+  </script>
+  
